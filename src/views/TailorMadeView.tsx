@@ -296,6 +296,30 @@ export const TailorMadeView: React.FC<TailorMadeViewProps> = ({ onNavigate }) =>
               <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
                 You choose the destinations, the number of days, and your preferred travel rhythm. Throughout your holiday, your private English-speaking chauffeur guide handles all transportation, expressway tolls, parking, and logistics in a clean, air-conditioned vehicle — leaving you free to immerse yourself in the natural beauty, culture, and warm hospitality of Sri Lanka.
               </p>
+              <div className="text-xs text-neutral-500 pt-3 border-t border-neutral-100 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span>Need transport-only or fixed duration planning?</span>
+                <a
+                  href="/sri-lanka-private-driver/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/sri-lanka-private-driver/');
+                  }}
+                  className="text-amber-800 hover:text-amber-950 font-semibold underline underline-offset-2"
+                >
+                  Private Driver Only
+                </a>
+                <span className="text-neutral-300">&bull;</span>
+                <a
+                  href="/itineraries/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/itineraries/');
+                  }}
+                  className="text-amber-800 hover:text-amber-950 font-semibold underline underline-offset-2"
+                >
+                  7, 10 &amp; 14 Day Itinerary Comparison
+                </a>
+              </div>
             </div>
 
             {/* Right side: G4 Image */}

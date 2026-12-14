@@ -14,7 +14,7 @@ interface DestinationsListViewProps {
 export const DestinationsListView: React.FC<DestinationsListViewProps> = ({ onNavigate }) => {
   useSEO({
     title: "Best Sri Lanka Travel Destinations & Guides | KS Tours",
-    description: "Explore Sri Lanka's top travel destinations. Complete travel guides for Sigiriya, Kandy, Ella, Yala National Park, Nuwara Eliya, and Galle Fort with local tour insights.",
+    description: "Explore Sri Lanka's top travel destinations. In-depth travel guides for Sigiriya, Kandy, Ella, Yala, Nuwara Eliya, and Galle Fort with local tour insights.",
     canonicalPath: "/destinations/",
     schema: {
       "@context": "https://schema.org",

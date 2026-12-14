@@ -6,7 +6,7 @@ import { PageBanner } from '../components/PageBanner';
 import { TourCard } from '../components/TourCard';
 import { EnquiryForm } from '../components/EnquiryForm';
 import { FAQAccordion } from '../components/FAQAccordion';
-import { ArrowRight, Clock, MapPin, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Clock, MapPin, CheckCircle2, Compass } from 'lucide-react';
 
 interface ItinerariesComparisonViewProps {
   onNavigate: (path: string) => void;
@@ -48,13 +48,54 @@ export const ItinerariesComparisonView: React.FC<ItinerariesComparisonViewProps>
       {/* Shared Page Hero Banner using banner.jpg */}
       <PageBanner
         title="Sri Lanka Itineraries & Tour Duration Guide"
-        subtitle="Choosing the right itinerary duration depends on your travel pace and holiday priorities. Compare our proven 7-day, 10-day, and 14-day private routes to find the perfect framework for your holiday."
-        badge="Duration-Based Travel Architecture"
+        subtitle="Compare classic 7-day, 10-day, and 14-day routes to choose the ideal holiday duration for your pace. Looking for specialized theme packages or custom route planning? Explore our full catalogue of tour packages or design a custom tailor-made itinerary."
+        badge="Trip Duration Planning &amp; Route Inspiration"
         breadcrumbs={[{ label: 'Sri Lanka Itineraries' }]}
         onNavigate={onNavigate}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+        {/* Intent Navigation Bar */}
+        <div className="bg-white border border-neutral-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 text-xs shadow-2xs">
+          <div className="flex items-center gap-2 text-neutral-600">
+            <Compass className="w-4 h-4 text-amber-700 shrink-0" />
+            <span>Looking for other trip styles or transport options?</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 font-semibold">
+            <a
+              href="/sri-lanka-tours/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/sri-lanka-tours/');
+              }}
+              className="text-amber-800 hover:text-amber-950 underline underline-offset-2"
+            >
+              Browse All Tour Packages &rarr;
+            </a>
+            <span className="text-neutral-300">&bull;</span>
+            <a
+              href="/tailor-made-sri-lanka-tours/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/tailor-made-sri-lanka-tours/');
+              }}
+              className="text-amber-800 hover:text-amber-950 underline underline-offset-2"
+            >
+              Custom Tailor-Made Holidays &rarr;
+            </a>
+            <span className="text-neutral-300">&bull;</span>
+            <a
+              href="/sri-lanka-private-driver/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/sri-lanka-private-driver/');
+              }}
+              className="text-amber-800 hover:text-amber-950 underline underline-offset-2"
+            >
+              Hire Driver Only &rarr;
+            </a>
+          </div>
+        </div>
 
       {/* Comparison Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

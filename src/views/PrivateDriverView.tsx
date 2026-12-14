@@ -18,7 +18,9 @@ import {
   Fuel, 
   DollarSign,
   HeartHandshake,
-  ArrowRight
+  ArrowRight,
+  MapPin,
+  Navigation
 } from 'lucide-react';
 
 interface PrivateDriverViewProps {
@@ -210,37 +212,53 @@ export const PrivateDriverView: React.FC<PrivateDriverViewProps> = ({ onNavigate
           </h3>
           <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
             Not sure how to structure your route across Sigiriya, Kandy, Nuwara Eliya, Ella, and Yala? Explore our{' '}
-            <button
-              onClick={() => onNavigate('/tailor-made-sri-lanka-tours/')}
-              className="text-amber-900 font-semibold underline hover:text-amber-950 cursor-pointer"
+            <a
+              href="/tailor-made-sri-lanka-tours/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/tailor-made-sri-lanka-tours/');
+              }}
+              className="text-amber-900 font-semibold underline hover:text-amber-950"
             >
               tailor-made Sri Lanka tours
-            </button>{' '}
+            </a>{' '}
             or browse our proven{' '}
-            <button
-              onClick={() => onNavigate('/sri-lanka-tours/')}
-              className="text-amber-900 font-semibold underline hover:text-amber-950 cursor-pointer"
+            <a
+              href="/sri-lanka-tours/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/sri-lanka-tours/');
+              }}
+              className="text-amber-900 font-semibold underline hover:text-amber-950"
             >
               multi-day tour packages
-            </button>{' '}
+            </a>{' '}
             for inspiration. We can also arrange direct{' '}
-            <button
-              onClick={() => onNavigate('/sri-lanka-airport-transfers/')}
-              className="text-amber-900 font-semibold underline hover:text-amber-950 cursor-pointer"
+            <a
+              href="/sri-lanka-airport-transfers/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/sri-lanka-airport-transfers/');
+              }}
+              className="text-amber-900 font-semibold underline hover:text-amber-950"
             >
               Colombo airport transfers
-            </button>{' '}
+            </a>{' '}
             on arrival.
           </p>
         </div>
 
-        <button
-          onClick={() => onNavigate('/tailor-made-sri-lanka-tours/')}
+        <a
+          href="/tailor-made-sri-lanka-tours/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/tailor-made-sri-lanka-tours/');
+          }}
           className="shrink-0 inline-flex items-center gap-2 px-5 py-3 bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors cursor-pointer"
         >
           <span>Design Custom Tour</span>
           <ArrowRight className="w-4 h-4" />
-        </button>
+        </a>
       </section>
 
       {/* Real Traveler Moments with Our Chauffeurs */}
@@ -251,6 +269,70 @@ export const PrivateDriverView: React.FC<PrivateDriverViewProps> = ({ onNavigate
           categoryFilter="driver"
           maxItems={6}
         />
+      </section>
+
+      {/* Helpful Booking Checklist */}
+      <section className="bg-white border border-neutral-200 rounded-2xl p-6 sm:p-8 space-y-5">
+        <div>
+          <span className="text-xs font-semibold uppercase tracking-wider text-amber-700 block mb-1">
+            Booking Preparation &amp; Clarity
+          </span>
+          <h2 className="font-serif text-2xl font-bold text-neutral-900">
+            What We Need to Confirm Your Private Driver &amp; Vehicle
+          </h2>
+          <p className="text-xs sm:text-sm text-neutral-600 mt-1">
+            To provide an accurate, transparent, and all-inclusive quotation with the right vehicle assigned, please share the following details when inquiring:
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div className="p-4 bg-neutral-50 rounded-xl border border-neutral-200/80 space-y-1">
+            <h4 className="font-semibold text-neutral-900 flex items-center gap-2">
+              <Users className="w-4 h-4 text-amber-700" />
+              <span>1. Total Passenger Count &amp; Travelers</span>
+            </h4>
+            <p className="text-neutral-600 leading-relaxed text-xs">
+              Number of adults and children travelling. If travelling with babies or toddlers, please let us know so we can arrange child booster seats upon request.
+            </p>
+          </div>
+
+          <div className="p-4 bg-neutral-50 rounded-xl border border-neutral-200/80 space-y-1">
+            <h4 className="font-semibold text-neutral-900 flex items-center gap-2">
+              <Briefcase className="w-4 h-4 text-amber-700" />
+              <span>2. Luggage &amp; Suitcase Requirements</span>
+            </h4>
+            <p className="text-neutral-600 leading-relaxed text-xs">
+              Number of large (checked) and medium/small bags so we ensure the selected car (Comfort Sedan) or passenger van (Toyota KDH) comfortably fits all bags without crowding.
+            </p>
+          </div>
+
+          <div className="p-4 bg-neutral-50 rounded-xl border border-neutral-200/80 space-y-1">
+            <h4 className="font-semibold text-neutral-900 flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-amber-700" />
+              <span>3. Pickup Location &amp; Flight Arrival</span>
+            </h4>
+            <p className="text-neutral-600 leading-relaxed text-xs">
+              We offer free meet-and-greet at Bandaranaike International Airport (CMB) or pickup directly from any hotel or villa in Colombo, Negombo, Kandy, or Galle.
+            </p>
+          </div>
+
+          <div className="p-4 bg-neutral-50 rounded-xl border border-neutral-200/80 space-y-1">
+            <h4 className="font-semibold text-neutral-900 flex items-center gap-2">
+              <Navigation className="w-4 h-4 text-amber-700" />
+              <span>4. Planned Travel Dates &amp; Route</span>
+            </h4>
+            <p className="text-neutral-600 leading-relaxed text-xs">
+              Your preferred travel dates, duration, and destinations. If your route is not yet finalized, our team can help you build the most scenic and relaxing circuit.
+            </p>
+          </div>
+        </div>
+
+        <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-xl text-xs text-emerald-950 flex items-start gap-3">
+          <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+          <p className="leading-relaxed">
+            <strong>All-Inclusive Transparency:</strong> Every private driver booking includes vehicle fuel, unlimited agreed itinerary mileage, expressway tolls, parking fees, driver accommodation &amp; meals, and passenger vehicle insurance. No surprise charges.
+          </p>
+        </div>
       </section>
 
       {/* FAQs */}
@@ -264,7 +346,7 @@ export const PrivateDriverView: React.FC<PrivateDriverViewProps> = ({ onNavigate
         <EnquiryForm
           initialTour="Private Driver Chauffeur Only"
           headline="Request a Private Driver Quotation"
-          subheadline="Share your dates, pickup location, and planned destinations. We will calculate the total mileage and provide an all-inclusive transparent quote."
+          subheadline="Share your dates, passenger count, luggage details, and planned route below. Kumar or Chathu will provide an all-inclusive transparent quote within 24 hours."
         />
       </section>
     </div>

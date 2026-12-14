@@ -209,6 +209,79 @@ export const DestinationDetailView: React.FC<DestinationDetailViewProps> = ({ de
           <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
             {destination.howToGetThere}
           </p>
+          <div className="mt-3.5 pt-3.5 border-t border-neutral-100 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+            <span className="text-neutral-500 font-medium">Recommended travel options:</span>
+            <a
+              href="/sri-lanka-private-driver/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/sri-lanka-private-driver/');
+              }}
+              className="text-amber-800 hover:text-amber-950 font-semibold underline underline-offset-2"
+            >
+              Private Driver Hire
+            </a>
+            {destination.slug === 'kandy' && (
+              <>
+                <span className="text-neutral-300">&bull;</span>
+                <a
+                  href="/routes/kandy-to-ella/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/routes/kandy-to-ella/');
+                  }}
+                  className="text-amber-800 hover:text-amber-950 font-semibold underline underline-offset-2"
+                >
+                  Kandy to Ella Scenic Train Guide
+                </a>
+              </>
+            )}
+            {destination.slug === 'ella' && (
+              <>
+                <span className="text-neutral-300">&bull;</span>
+                <a
+                  href="/routes/kandy-to-ella/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/routes/kandy-to-ella/');
+                  }}
+                  className="text-amber-800 hover:text-amber-950 font-semibold underline underline-offset-2"
+                >
+                  Kandy to Ella Route &amp; Train
+                </a>
+              </>
+            )}
+            {(destination.slug === 'colombo' || destination.slug === 'negombo') && (
+              <>
+                <span className="text-neutral-300">&bull;</span>
+                <a
+                  href="/sri-lanka-airport-transfers/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/sri-lanka-airport-transfers/');
+                  }}
+                  className="text-amber-800 hover:text-amber-950 font-semibold underline underline-offset-2"
+                >
+                  Airport Transfers (CMB)
+                </a>
+              </>
+            )}
+            {matchingTours.length > 0 && (
+              <>
+                <span className="text-neutral-300">&bull;</span>
+                <a
+                  href={`/itineraries/${matchingTours[0].slug}/`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/itineraries/${matchingTours[0].slug}/`);
+                  }}
+                  className="text-amber-800 hover:text-amber-950 font-semibold underline underline-offset-2"
+                >
+                  {matchingTours[0].title.split(':')[0]}
+                </a>
+              </>
+            )}
+          </div>
         </div>
       </section>
 
@@ -252,13 +325,17 @@ export const DestinationDetailView: React.FC<DestinationDetailViewProps> = ({ de
                 Day Tours Visiting {destination.name}
               </h3>
             </div>
-            <button
-              onClick={() => onNavigate('/day-tours/')}
+            <a
+              href="/day-tours/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/day-tours/');
+              }}
               className="text-xs font-bold text-amber-800 hover:text-amber-950 inline-flex items-center gap-1 cursor-pointer"
             >
               <span>All Day Tours</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -303,13 +380,17 @@ export const DestinationDetailView: React.FC<DestinationDetailViewProps> = ({ de
                 Tour Packages That Visit {destination.name}
               </h2>
             </div>
-            <button
-              onClick={() => onNavigate('/sri-lanka-tours/')}
+            <a
+              href="/sri-lanka-tours/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/sri-lanka-tours/');
+              }}
               className="text-xs font-bold text-amber-800 hover:text-amber-950 inline-flex items-center gap-1 cursor-pointer"
             >
               <span>View All Itineraries</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

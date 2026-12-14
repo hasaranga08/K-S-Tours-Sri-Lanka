@@ -590,7 +590,7 @@ export const DAY_TOURS: DayTourPackage[] = [
     slug: "polonnaruwa-day-tour",
     title: "Polonnaruwa Medieval Kingdom & Gal Vihara Private Day Tour",
     metaTitle: "Polonnaruwa Ancient City Private Day Tour | KS Tours",
-    metaDescription: "Private full-day tour to UNESCO Polonnaruwa from Sigiriya, Kandy, or Habarana. Explore King Parakramabahu's royal palace, Gal Vihara stone Buddhas, and Lotus Pond.",
+    metaDescription: "Private full-day tour to UNESCO Polonnaruwa from Sigiriya or Kandy. Explore King Parakramabahu's royal palace ruins, Gal Vihara stone Buddhas, and Lotus Pond.",
     duration: "Full Day (approx. 8–10 hours)",
     startPoint: "Sigiriya, Dambulla, Kandy, or Habarana",
     endPoint: "Return to your hotel",
