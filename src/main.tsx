@@ -1,6 +1,7 @@
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
+import { registerLinkClickTracking } from './utils/analytics';
 
 // Suppress benign ResizeObserver notification warnings commonly triggered by third-party widgets (e.g., Elfsight)
 if (typeof window !== 'undefined') {
@@ -71,6 +72,7 @@ if (typeof window !== 'undefined') {
       true
     );
   }
+  registerLinkClickTracking();
 }
 
 createRoot(document.getElementById('root')!).render(<App />);

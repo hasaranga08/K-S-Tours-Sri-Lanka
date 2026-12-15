@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { COMPANY_INFO, getWhatsAppUrl } from '../data/company';
+import { trackGenerateLead } from '../utils/analytics';
 import { Send, CheckCircle2, AlertCircle, MessageCircle, Clock, ShieldCheck } from 'lucide-react';
 
 interface EnquiryFormProps {
@@ -69,7 +70,17 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
       });
 
       if (response.ok) {
+        const result = await response.json().catch(() => null);
+        if (result && (result.ok === false || (Array.isArray(result.errors) && result.errors.length > 0))) {
+          setStatus('error');
+          setErrorMessage(result.error || 'Submission could not be completed. Please reach out to us via WhatsApp.');
+          return;
+        }
         setStatus('success');
+        trackGenerateLead({
+          formId: 'tour-enquiry-form',
+          formName: 'Tour Enquiry Form',
+        });
       } else {
         const errorData = await response.json().catch(() => ({}));
         setStatus('error');
@@ -143,7 +154,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-5">
+      <form id="tour-enquiry-form" name="Tour Enquiry Form" onSubmit={handleSubmit} className="space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="fullName" className="block text-xs font-semibold text-neutral-700 mb-1">

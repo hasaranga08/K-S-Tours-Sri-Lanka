@@ -30,6 +30,7 @@ import { DESTINATIONS } from './data/destinations';
 import { TRAVEL_ROUTES } from './data/routes';
 import { BLOG_POSTS } from './data/blog';
 import { resolveLegacyRoute } from './data/legacyRedirects';
+import { registerLinkClickTracking } from './utils/analytics';
 import { Compass, ArrowRight } from 'lucide-react';
 
 // Base path configured for deployment (e.g. '/K-S-Tours-Sri-Lanka' on GitHub Pages or '' on custom domain)
@@ -88,6 +89,11 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Register single delegated listener for WhatsApp and tel: click tracking across SPA views
+  useEffect(() => {
+    return registerLinkClickTracking();
   }, []);
 
   const navigateTo = (path: string) => {

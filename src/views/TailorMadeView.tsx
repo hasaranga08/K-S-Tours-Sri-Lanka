@@ -3,6 +3,7 @@ import { useSEO } from '../hooks/useSEO';
 import { TOURS } from '../data/tours';
 import { GALLERY_ITEMS } from '../data/gallery';
 import { COMPANY_INFO, getWhatsAppUrl } from '../data/company';
+import { trackGenerateLead, trackWhatsAppClick, sanitizeWhatsAppUrl } from '../utils/analytics';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { PageBanner } from '../components/PageBanner';
 import { TourCard } from '../components/TourCard';
@@ -187,7 +188,17 @@ export const TailorMadeView: React.FC<TailorMadeViewProps> = ({ onNavigate }) =>
       });
 
       if (res.ok) {
+        const data = await res.json().catch(() => null);
+        if (data && (data.ok === false || (Array.isArray(data.errors) && data.errors.length > 0))) {
+          setEmailStatus('error');
+          setErrorMessage(data.error || 'Submission could not be completed. You can also send via WhatsApp below.');
+          return;
+        }
         setEmailStatus('success');
+        trackGenerateLead({
+          formId: 'tailor-made-enquiry-form',
+          formName: 'Tailor-Made Custom Tour Form',
+        });
       } else {
         const data = await res.json().catch(() => ({}));
         setEmailStatus('error');
@@ -227,6 +238,10 @@ export const TailorMadeView: React.FC<TailorMadeViewProps> = ({ onNavigate }) =>
 
     const fullMessage = messageLines.join('\n');
     const waUrl = getWhatsAppUrl(fullMessage);
+    trackWhatsAppClick({
+      linkUrl: sanitizeWhatsAppUrl(waUrl),
+      linkText: 'SEND VIA WHATSAPP',
+    });
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
 
@@ -396,7 +411,7 @@ export const TailorMadeView: React.FC<TailorMadeViewProps> = ({ onNavigate }) =>
               </div>
             )}
 
-            <form onSubmit={handleEmailSubmit} className="space-y-10">
+            <form id="tailor-made-enquiry-form" name="Tailor-Made Custom Tour Form" onSubmit={handleEmailSubmit} className="space-y-10">
               
               {/* Part A: Personal Details */}
               <div className="space-y-4">
